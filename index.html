@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONLINE DOKAN — Online Shopping</title>
+<meta name="description" content="ONLINE DOKAN — Shop all your essentials online.">
+<style>
+:root{--orange:#f85606;--dark:#202124;--muted:#6b7280;--line:#eee;--bg:#fff7f2}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;color:var(--dark);background:#fff}
+header{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line)}
+.top{max-width:1180px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.logo{font-size:22px;font-weight:900;color:var(--orange);white-space:nowrap}.search{flex:1;display:flex}.search input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px 0 0 8px;font-size:15px}.search button,.btn{background:var(--orange);color:#fff;border:0;padding:12px 16px;border-radius:0 8px 8px 0;font-weight:700;cursor:pointer}
+.btn{border-radius:8px}.ghost{background:#fff;color:var(--orange);border:1px solid var(--orange)}
+main{max-width:1180px;margin:auto;padding:20px 18px}.hero{background:linear-gradient(120deg,#fff0e6,#fff);border-radius:18px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h1{font-size:clamp(26px,5vw,44px);margin:0 0 10px}.hero p{color:var(--muted);margin:0 0 18px}.heroMark{font-size:70px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 14px}.toolbar select{padding:10px;border:1px solid #ddd;border-radius:8px;background:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.card img{width:100%;height:180px;object-fit:cover;background:#f6f6f6}.info{padding:12px}.name{font-weight:700;min-height:38px}.price{color:var(--orange);font-size:18px;font-weight:800;margin:8px 0}.muted{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px}.actions button{flex:1}
+.panel{display:none;position:fixed;inset:0;background:#0006;z-index:10;justify-content:flex-end}.drawer{background:white;width:min(440px,100%);height:100%;padding:20px;overflow:auto}.close{float:right;border:0;background:#eee;border-radius:50%;padding:8px}.field{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:6px 0 12px}.row{display:flex;gap:10px}.row>*{flex:1}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line);margin-top:35px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.top{flex-wrap:wrap}.logo{width:100%}.search{order:2;flex-basis:100%}.heroMark{display:none}.grid{grid-template-columns:repeat(2,1fr)}.card img{height:145px}.toolbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">ONLINE DOKAN</div><div class="search"><input id="search" placeholder="পণ্য খুঁজুন..."><button onclick="render()">খুঁজুন</button></div><button class="btn" onclick="openCart()">কার্ট <span id="cartCount">0</span></button></div></header>
+<main>
+<section class="hero"><div><h1>আপনার পছন্দের কেনাকাটা<br><span style="color:var(--orange)">এক জায়গায়</span></h1><p>বিশ্বস্ত অনলাইন শপিং — ONLINE DOKAN</p><button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">কেনাকাটা শুরু করুন</button></div><div class="heroMark">🛍️</div></section>
+<div class="toolbar"><div><h2 style="margin:0">জনপ্রিয় পণ্য</h2><span class="muted" id="resultText">পণ্য লোড হচ্ছে...</span></div><select id="category" onchange="render()"><option value="">সব ক্যাটাগরি</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Grocery</option><option>Others</option></select></div>
+<section id="products" class="grid"></section>
+</main>
+<footer>© <span id="year"></span> ONLINE DOKAN · নিরাপদ কেনাকাটা</footer>
+
+<div class="panel" id="cartPanel"><div class="drawer"><button class="close" onclick="closePanels()">✕</button><h2>আপনার কার্ট</h2><div id="cartItems"></div><h3 id="total"></h3><button class="btn" style="width:100%" onclick="checkout()">অর্ডার করুন</button></div></div>
+<div class="panel" id="checkoutPanel"><div class="drawer"><button class="close" onclick="closePanels()">✕</button><h2>অর্ডার সম্পন্ন করুন</h2>
+<form id="orderForm"><label>আপনার নাম</label><input class="field" name="name" required><label>মোবাইল নম্বর</label><input class="field" name="phone" inputmode="tel" required><label>সম্পূর্ণ ঠিকানা</label><textarea class="field" name="address" required></textarea><label>পেমেন্ট পদ্ধতি</label><select class="field" name="payment"><option>Cash on Delivery</option><option>bKash</option><option>Nagad</option></select><p class="muted">bKash/Nagad নির্বাচন করলে বিক্রেতার নির্দেশনা অনুযায়ী পেমেন্ট নিশ্চিত হবে। অর্ডার জমা দেওয়ার আগে কোনো PIN/OTP দেবেন না।</p><button class="btn" style="width:100%">অর্ডার কনফার্ম</button></form></div></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore,collection,getDocs,query,where,addDoc,serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",storageBucket:"YOUR_PROJECT.appspot.com",messagingSenderId:"YOUR_SENDER_ID",appId:"YOUR_APP_ID"};
+const configured=!Object.values(firebaseConfig).some(v=>String(v).includes("YOUR_"));
+let db=null,products=[],cart=[];
+if(configured){const app=initializeApp(firebaseConfig);db=getFirestore(app);loadProducts()}else{products=[{id:"demo1",name:"Demo Product — Firebase সেটআপ করুন",price:850,category:"Others",image:"https://placehold.co/600x400?text=SHIMUL+MART",description:"এটি ডেমো পণ্য। Firebase যুক্ত করলে আসল পণ্য দেখাবে।",stock:10}];render()}
+async function loadProducts(){try{const snap=await getDocs(query(collection(db,"products"),where("active","==",true)));products=snap.docs.map(d=>({id:d.id,...d.data()}));render()}catch(e){console.error(e);document.getElementById("resultText").textContent="পণ্য লোড হয়নি — Firebase Rules ও config পরীক্ষা করুন।"}}
+window.render=()=>{const term=document.getElementById("search").value.toLowerCase(),cat=document.getElementById("category").value;const list=products.filter(p=>(!cat||p.category===cat)&&(!term||String(p.name).toLowerCase().includes(term)));document.getElementById("resultText").textContent=list.length+"টি পণ্য";document.getElementById("products").innerHTML=list.map(p=>`<article class="card"><img src="${esc(p.image||"https://placehold.co/600x400?text=Product")}" alt=""><div class="info"><div class="name">${esc(p.name)}</div><div class="muted">${esc(p.category||"Others")}</div><div class="price">৳${Number(p.price||0).toLocaleString("en-BD")}</div><div class="actions"><button class="btn" onclick="addCart('${p.id}')">কার্টে যোগ</button><button class="btn ghost" onclick="buyNow('${p.id}')">কিনুন</button></div></div></article>`).join("")||"<p>কোনো পণ্য পাওয়া যায়নি।</p>"};
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.addCart=id=>{const p=products.find(x=>x.id===id);if(!p)return;const x=cart.find(x=>x.id===id);if(x)x.qty++;else cart.push({...p,qty:1});document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0)};
+window.openCart=()=>{document.getElementById("cartPanel").style.display="flex";drawCart()};
+window.closePanels=()=>document.querySelectorAll(".panel").forEach(x=>x.style.display="none");
+function drawCart(){document.getElementById("cartItems").innerHTML=cart.map(p=>`<p>${esc(p.name)} × ${p.qty} — ৳${p.price*p.qty} <button onclick="removeCart('${p.id}')">বাদ</button></p>`).join("")||"কার্ট খালি";document.getElementById("total").textContent="মোট: ৳"+cart.reduce((a,p)=>a+p.price*p.qty,0)}
+window.removeCart=id=>{cart=cart.filter(p=>p.id!==id);document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);drawCart()};
+window.buyNow=id=>{addCart(id);openCart()};
+window.checkout=()=>{if(!cart.length)return alert("আগে পণ্য কার্টে যোগ করুন");document.getElementById("cartPanel").style.display="none";document.getElementById("checkoutPanel").style.display="flex"};
+document.getElementById("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return alert("অর্ডার চালু করতে Firebase config বসান।");const f=new FormData(e.target);const items=cart.map(p=>({productId:p.id,name:p.name,price:Number(p.price),qty:p.qty}));const total=items.reduce((a,p)=>a+p.price*p.qty,0);try{await addDoc(collection(db,"orders"),{customerName:f.get("name"),phone:f.get("phone"),address:f.get("address"),paymentMethod:f.get("payment"),items,total,status:"Pending",createdAt:serverTimestamp()});alert("আপনার অর্ডার গ্রহণ করা হয়েছে। ধন্যবাদ!");cart=[];document.getElementById("cartCount").textContent="0";e.target.reset();closePanels()}catch(err){alert("অর্ডার জমা হয়নি। পরে চেষ্টা করুন।");console.error(err)}});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body></html>
